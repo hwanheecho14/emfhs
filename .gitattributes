@@ -1,0 +1,12 @@
+# Force Unix LF line endings so cloning on Ubuntu VM never breaks .sh/.py shebangs
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.sdf text eol=lf
+*.world text eol=lf
+*.xml text eol=lf
+*.config text eol=lf
+*.md text eol=lf
+CMakeLists.txt text eol=lf

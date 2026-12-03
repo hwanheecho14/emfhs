@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="intercept_arena">
+
+    <!-- VMware-friendly ODE Physics (200 Hz: low CPU load, high intercept precision) -->
+    <physics type="ode">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>200</real_time_update_rate>
+    </physics>
+
+    <!-- Disable shadows for smooth VMware rendering -->
+    <scene>
+      <ambient>0.65 0.68 0.72 1.0</ambient>
+      <background>0.12 0.15 0.20 1.0</background>
+      <shadows>false</shadows>
+      <grid>true</grid>
+    </scene>
+
+    <!-- Initial camera framed nicely on the hovering defender and 5m zone -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>13.0 -13.0 10.5 0.0 0.32 2.356</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <!-- Lightweight directional sun (no shadow map) -->
+    <light type="directional" name="arena_sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 30 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Self-contained lightweight ground plane (no external model download) -->
+    <model name="arena_ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.22 0.25 0.29 1</ambient>
+            <diffuse>0.26 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+        <!-- Ground projection disk (R = 5.0 m) directly below defender for 3D depth cue -->
+        <visual name="zone_ground_footprint">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.015 0 0 0</pose>
+          <transparency>0.70</transparency>
+          <geometry>
+            <cylinder>
+              <radius>5.0</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.0 0.65 0.9 0.3</ambient>
+            <diffuse>0.0 0.65 0.9 0.3</diffuse>
+            <emissive>0.0 0.25 0.4 0.3</emissive>
+          </material>
+        </visual>
+        <!-- Origin altitude reference pole (visual-only thin line from z=0 to z=5m) -->
+        <visual name="home_altitude_pole">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 2.5 0 0 0</pose>
+          <transparency>0.65</transparency>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>5.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.9 1.0 0.35</ambient>
+            <diffuse>0.2 0.9 1.0 0.35</diffuse>
+            <emissive>0.1 0.5 0.6 0.35</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Defender Drone hovering at (0, 0, 5.0) -->
+    <include>
+      <uri>model://defender_drone</uri>
+      <name>defender_drone</name>
+      <pose>0 0 5.0 0 0 0</pose>
+    </include>
+
+    <!-- Dynamic Intruder Spawner + Collision Detector WorldPlugin -->
+    <plugin name="sim_spawner" filename="libsim_spawner_plugin.so">
+      <defender_name>defender_drone</defender_name>
+    </plugin>
+
+  </world>
+</sdf>

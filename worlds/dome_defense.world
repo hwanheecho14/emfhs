@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="dome_defense">
+
+    <!-- VMware-friendly ODE Physics (200 Hz) -->
+    <physics type="ode">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>200</real_time_update_rate>
+    </physics>
+
+    <!-- Disable shadows for smooth multi-drone rendering on VMware -->
+    <scene>
+      <ambient>0.65 0.68 0.72 1.0</ambient>
+      <background>0.10 0.13 0.18 1.0</background>
+      <shadows>false</shadows>
+      <grid>true</grid>
+    </scene>
+
+    <!-- Wide camera framing the full hemispherical drone dome and protected ground zone -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>18.5 -18.5 14.0 0.0 0.34 2.356</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <light type="directional" name="arena_sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 40 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Lightweight ground arena with Protected Ground Base & Dome Perimeter Markers -->
+    <model name="dome_ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>140 140</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>140 140</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.20 0.23 0.27 1</ambient>
+            <diffuse>0.24 0.28 0.32 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- Outer Dome Footprint (R = 8.0 m) -->
+        <visual name="dome_footprint_outer">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.01 0 0 0</pose>
+          <transparency>0.72</transparency>
+          <geometry>
+            <cylinder><radius>8.0</radius><length>0.01</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.0 0.60 0.90 0.28</ambient>
+            <diffuse>0.0 0.60 0.90 0.28</diffuse>
+            <emissive>0.0 0.20 0.35 0.28</emissive>
+          </material>
+        </visual>
+
+        <!-- Protected Ground Asset Zone (R = 4.0 m, Emerald Green) -->
+        <visual name="protected_zone_pad">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.02 0 0 0</pose>
+          <transparency>0.45</transparency>
+          <geometry>
+            <cylinder><radius>4.0</radius><length>0.015</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.05 0.75 0.35 0.55</ambient>
+            <diffuse>0.10 0.85 0.40 0.55</diffuse>
+            <emissive>0.05 0.35 0.15 0.55</emissive>
+          </material>
+        </visual>
+
+        <!-- Protected Ground Asset Beacon (Visual-Only Center Asset) -->
+        <visual name="protected_base_building">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.45 0 0 0</pose>
+          <geometry>
+            <cylinder><radius>0.75</radius><length>0.90</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.15 0.85 0.45 1.0</ambient>
+            <diffuse>0.20 0.95 0.50 1.0</diffuse>
+            <emissive>0.05 0.35 0.15 1.0</emissive>
+          </material>
+        </visual>
+        <visual name="protected_base_dome">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.90 0 0 0</pose>
+          <geometry>
+            <sphere><radius>0.75</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.75 0.95 0.85 1.0</ambient>
+            <diffuse>0.80 1.0 0.90 1.0</diffuse>
+            <emissive>0.2 0.5 0.35 1.0</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dynamic Fleet Spawner + Intruder Spawner + Collision/IFF Monitor Plugin -->
+    <plugin name="sim_spawner" filename="libsim_spawner_plugin.so">
+      <defender_prefix>defender_</defender_prefix>
+    </plugin>
+
+  </world>
+</sdf>

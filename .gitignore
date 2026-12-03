@@ -1,0 +1,17 @@
+# ROS 2 colcon build artifacts (if tracking whole workspace)
+build/
+install/
+log/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

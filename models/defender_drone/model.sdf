@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="defender_drone">
+    <static>false</static>
+    <link name="base_link">
+      <gravity>false</gravity>
+      <inertial>
+        <mass>1.2</mass>
+        <inertia>
+          <ixx>0.02</ixx><iyy>0.02</iyy><izz>0.04</izz>
+          <ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Lightweight spherical collision body (radius 0.14m -> physical hit <= 0.30m) -->
+      <collision name="body_collision">
+        <geometry>
+          <sphere>
+            <radius>0.14</radius>
+          </sphere>
+        </geometry>
+      </collision>
+
+      <!-- Central Drone Chassis -->
+      <visual name="chassis_visual">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <box><size>0.26 0.26 0.08</size></box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.25 0.65 1.0</ambient>
+          <diffuse>0.15 0.35 0.85 1.0</diffuse>
+          <emissive>0.05 0.12 0.30 1.0</emissive>
+        </material>
+      </visual>
+
+      <!-- Cross Arms -->
+      <visual name="arm_1">
+        <cast_shadows>false</cast_shadows>
+        <pose>0 0 0 0 0 0.7854</pose>
+        <geometry>
+          <box><size>0.58 0.04 0.025</size></box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.24 1.0</ambient>
+          <diffuse>0.25 0.28 0.32 1.0</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_2">
+        <cast_shadows>false</cast_shadows>
+        <pose>0 0 0 0 0 -0.7854</pose>
+        <geometry>
+          <box><size>0.58 0.04 0.025</size></box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.20 0.24 1.0</ambient>
+          <diffuse>0.25 0.28 0.32 1.0</diffuse>
+        </material>
+      </visual>
+
+      <!-- 4 Lightweight Rotor Disks (Front = Bright Cyan/Green, Rear = Silver) -->
+      <visual name="rotor_fl">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.20 0.20 0.03 0 0 0</pose>
+        <geometry><cylinder><radius>0.11</radius><length>0.012</length></cylinder></geometry>
+        <material>
+          <ambient>0.0 0.9 0.6 0.9</ambient>
+          <diffuse>0.0 1.0 0.7 0.9</diffuse>
+          <emissive>0.0 0.4 0.3 0.9</emissive>
+        </material>
+      </visual>
+      <visual name="rotor_fr">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.20 -0.20 0.03 0 0 0</pose>
+        <geometry><cylinder><radius>0.11</radius><length>0.012</length></cylinder></geometry>
+        <material>
+          <ambient>0.0 0.9 0.6 0.9</ambient>
+          <diffuse>0.0 1.0 0.7 0.9</diffuse>
+          <emissive>0.0 0.4 0.3 0.9</emissive>
+        </material>
+      </visual>
+      <visual name="rotor_rl">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.20 0.20 0.03 0 0 0</pose>
+        <geometry><cylinder><radius>0.11</radius><length>0.012</length></cylinder></geometry>
+        <material>
+          <ambient>0.7 0.75 0.8 0.9</ambient>
+          <diffuse>0.8 0.85 0.9 0.9</diffuse>
+        </material>
+      </visual>
+      <visual name="rotor_rr">
+        <cast_shadows>false</cast_shadows>
+        <pose>-0.20 -0.20 0.03 0 0 0</pose>
+        <geometry><cylinder><radius>0.11</radius><length>0.012</length></cylinder></geometry>
+        <material>
+          <ambient>0.7 0.75 0.8 0.9</ambient>
+          <diffuse>0.8 0.85 0.9 0.9</diffuse>
+        </material>
+      </visual>
+
+      <!-- Front Heading Nose Marker -->
+      <visual name="nose_marker">
+        <cast_shadows>false</cast_shadows>
+        <pose>0.17 0 0.01 0 0 0</pose>
+        <geometry><sphere><radius>0.045</radius></sphere></geometry>
+        <material>
+          <ambient>0.1 1.0 0.2 1.0</ambient>
+          <diffuse>0.1 1.0 0.2 1.0</diffuse>
+          <emissive>0.1 0.8 0.2 1.0</emissive>
+        </material>
+      </visual>
+
+      <!-- Semi-Transparent Spherical Detection Zone (Visual-Only, R = 5.0 m) -->
+      <visual name="detection_zone_sphere">
+        <cast_shadows>false</cast_shadows>
+        <transparency>0.84</transparency>
+        <geometry>
+          <sphere>
+            <radius>5.0</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.0 0.75 1.0 0.16</ambient>
+          <diffuse>0.0 0.75 1.0 0.16</diffuse>
+          <specular>0.05 0.05 0.05 0.1</specular>
+          <emissive>0.0 0.35 0.55 0.16</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Custom 3D Velocity Control + Ground-Truth Odometry Plugin -->
+    <plugin name="defender_velocity_controller" filename="libdrone_velocity_plugin.so">
+      <cmd_vel_topic>/defender/cmd_vel</cmd_vel_topic>
+      <odom_topic>/defender/odom</odom_topic>
+      <reset_pose_topic>/defender/reset_pose</reset_pose_topic>
+      <max_speed>18.0</max_speed>
+      <odom_rate>50.0</odom_rate>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="intruder_mortar">
+    <!--SPAWN_POSE-->
+    <static>false</static>
+    <link name="base_link">
+      <gravity>true</gravity>
+      <velocity_decay>
+        <linear>0.0</linear>
+        <angular>0.0</angular>
+      </velocity_decay>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.008</ixx><iyy>0.008</iyy><izz>0.008</izz>
+          <ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="shell_collision">
+        <geometry>
+          <sphere><radius>0.16</radius></sphere>
+        </geometry>
+      </collision>
+
+      <!-- High-visibility glowing red-orange warhead sphere -->
+      <visual name="warhead_visual">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <sphere><radius>0.19</radius></sphere>
+        </geometry>
+        <material>
+          <ambient>1.0 0.15 0.02 1.0</ambient>
+          <diffuse>1.0 0.20 0.02 1.0</diffuse>
+          <emissive>0.95 0.25 0.02 1.0</emissive>
+        </material>
+      </visual>
+
+      <!-- Lightweight bright yellow-orange outer tracer ring/tail for visibility -->
+      <visual name="tracer_core">
+        <cast_shadows>false</cast_shadows>
+        <pose>0 0 -0.18 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.09</radius><length>0.26</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.65 0.0 1.0</ambient>
+          <diffuse>1.0 0.72 0.0 1.0</diffuse>
+          <emissive>0.90 0.50 0.0 1.0</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
